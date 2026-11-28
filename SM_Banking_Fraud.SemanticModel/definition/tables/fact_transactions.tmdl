@@ -1,0 +1,349 @@
+table fact_transactions
+	lineageTag: 6b5f0db6-37ba-445d-b1de-461bad1ba7bb
+	sourceLineageTag: [gold].[fact_transactions]
+
+	measure 'Logical Error Count' = SUM(fact_transactions[has_logical_error])
+		formatString: 0
+		lineageTag: bbfebafb-4464-4e5f-88a8-6f8dbc8c7755
+
+		changedProperty = Name
+
+	measure 'Behavioral Anomaly Count' = SUM(fact_transactions[is_behavioral_anomaly])
+		formatString: #,0
+		lineageTag: 9d6c9e8f-76b1-482b-9343-14643fe5594a
+
+		changedProperty = Name
+
+		changedProperty = FormatString
+
+	measure 'Drain Event Count' = SUM(fact_transactions[is_drain_event])
+		formatString: 0
+		lineageTag: 919df19d-0a53-4117-b10d-7dd1e95ec8b9
+
+		changedProperty = Name
+
+	measure 'Round Number Count' = SUM(fact_transactions[is_round_number])
+		formatString: #,0
+		lineageTag: aaddc608-8c5b-46fd-8fa8-d504c20fabba
+
+		changedProperty = Name
+
+		changedProperty = FormatString
+
+	measure 'Total Transactions' = COUNTROWS(fact_transactions)
+		formatString: #,0
+		lineageTag: 30814d4d-b3a7-4a6f-8937-377876034b4b
+
+		changedProperty = Name
+
+		changedProperty = FormatString
+
+	measure 'Anomaly Rate' = DIVIDE([Behavioral Anomaly Count], [Total Transactions])
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 90233b01-6ad8-4c58-80a9-49b0a38dc6a8
+
+		changedProperty = Name
+
+		changedProperty = FormatString
+
+	measure 'Fraud Count' =
+			COALESCE(
+			CALCULATE(
+			    COUNTROWS('fact_transactions'),
+			    'fact_transactions'[isFraud] = TRUE()
+			),0)
+		formatString: #,0
+		lineageTag: c3e77885-4f99-428f-90c7-fa8c25a2ab27
+
+		changedProperty = Name
+
+		changedProperty = FormatString
+
+	measure 'Fraud Rate' = COALESCE( DIVIDE([Fraud Count], [Total Transactions]),0)
+		formatString: Percent
+		lineageTag: 98367026-b981-453e-a7b2-2b8130637f49
+
+		changedProperty = Name
+
+		changedProperty = FormatString
+
+		annotation PBI_FormatHint = {"isCustom":true}
+
+	measure 'Total Amount' = SUM(fact_transactions[amount])
+		formatString: 0.00
+		lineageTag: ba8bb4f2-4a0e-4699-ad11-661571dbdcc3
+
+		changedProperty = Name
+
+		changedProperty = FormatString
+
+	measure 'Average Amount' = AVERAGE(fact_transactions[amount])
+		formatString: 0.00
+		lineageTag: 6e08d38e-2538-4df7-8f06-0dd082bf6181
+
+		changedProperty = Name
+
+		changedProperty = FormatString
+
+	measure 'Average Risk Score' = AVERAGE(fact_transactions[risk_score])
+		formatString: 0
+		lineageTag: 69f1e2eb-922b-43f5-8cac-3be7eede4d8d
+
+		changedProperty = Name
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	measure 'Max Z Score' = MAX(fact_transactions[z_score])
+		formatString: 0.00
+		lineageTag: e5093253-0cf3-4412-bb22-ea69f6e58605
+
+		changedProperty = Name
+
+		changedProperty = FormatString
+
+	measure 'Avg Balance Drain Ratio' = AVERAGE(fact_transactions[balance_drain_ratio])
+		formatString: 0.00
+		lineageTag: e53c3894-f14e-4901-aed8-5e984e5a91b6
+
+		changedProperty = Name
+
+		changedProperty = FormatString
+
+	column transaction_sk
+		dataType: string
+		lineageTag: cfce48be-0533-4741-8071-d0989bcccc13
+		sourceLineageTag: transaction_sk
+		summarizeBy: none
+		sourceColumn: transaction_sk
+
+		annotation SummarizationSetBy = Automatic
+
+	column nameOrig_hashed
+		dataType: string
+		isHidden
+		lineageTag: 5417008e-9194-4443-82d4-73957b910c2e
+		sourceLineageTag: nameOrig_hashed
+		summarizeBy: none
+		sourceColumn: nameOrig_hashed
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column account_sk
+		dataType: string
+		isHidden
+		lineageTag: f8642ace-b0f1-487f-b1ac-8fef5d230593
+		sourceLineageTag: account_sk
+		summarizeBy: none
+		sourceColumn: account_sk
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column txn_type_sk
+		dataType: string
+		isHidden
+		lineageTag: 16fdf572-1be0-45f9-acd3-ba2e357dacdb
+		sourceLineageTag: txn_type_sk
+		summarizeBy: none
+		sourceColumn: txn_type_sk
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column step_sk
+		dataType: string
+		isHidden
+		lineageTag: 45f91224-d02b-4fb3-8414-c1337e4a553c
+		sourceLineageTag: step_sk
+		summarizeBy: none
+		sourceColumn: step_sk
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column amount
+		dataType: double
+		lineageTag: 0f97f7d8-ac73-42c3-a5a2-83b31b650185
+		sourceLineageTag: amount
+		summarizeBy: sum
+		sourceColumn: amount
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column oldbalanceOrg
+		dataType: double
+		lineageTag: d2b5d028-fe5c-4d03-a35a-ec4c19f07a2f
+		sourceLineageTag: oldbalanceOrg
+		summarizeBy: none
+		sourceColumn: oldbalanceOrg
+
+		changedProperty = SummarizeBy
+
+		annotation SummarizationSetBy = User
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column newbalanceOrig
+		dataType: double
+		lineageTag: 80fbc1ef-792b-451d-8a6e-c46562728812
+		sourceLineageTag: newbalanceOrig
+		summarizeBy: none
+		sourceColumn: newbalanceOrig
+
+		changedProperty = SummarizeBy
+
+		annotation SummarizationSetBy = User
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column risk_score
+		dataType: string
+		lineageTag: 87d212a4-0120-49b9-b7c5-ffc23a63956c
+		sourceLineageTag: risk_score
+		summarizeBy: none
+		sourceColumn: risk_score
+
+		annotation SummarizationSetBy = Automatic
+
+	column day_of_week
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: eee1c0bb-2f17-4dde-84c1-f5a30f4e29b0
+		sourceLineageTag: day_of_week
+		summarizeBy: sum
+		sourceColumn: day_of_week
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column balance_drain_ratio
+		dataType: double
+		lineageTag: b916ada8-868b-4952-9cc4-175df5fa09a2
+		sourceLineageTag: balance_drain_ratio
+		summarizeBy: sum
+		sourceColumn: balance_drain_ratio
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column z_score
+		dataType: double
+		lineageTag: 9f3de6da-a420-4c1f-a4c2-24696b76b6d8
+		sourceLineageTag: z_score
+		summarizeBy: none
+		sourceColumn: z_score
+
+		changedProperty = SummarizeBy
+
+		annotation SummarizationSetBy = User
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column isFraud
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 49686236-faea-4126-b7fc-857991d3f601
+		sourceLineageTag: isFraud
+		summarizeBy: none
+		sourceColumn: isFraud
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_behavioral_anomaly
+		dataType: int64
+		formatString: 0
+		lineageTag: e2e822dd-c563-4961-9b20-ac5456582924
+		sourceLineageTag: is_behavioral_anomaly
+		summarizeBy: none
+		sourceColumn: is_behavioral_anomaly
+
+		changedProperty = SummarizeBy
+
+		annotation SummarizationSetBy = User
+
+	column is_first_action
+		dataType: int64
+		formatString: 0
+		lineageTag: cdb4fee2-36df-4a0c-a150-229ad1cc2fb4
+		sourceLineageTag: is_first_action
+		summarizeBy: none
+		sourceColumn: is_first_action
+
+		changedProperty = SummarizeBy
+
+		annotation SummarizationSetBy = User
+
+	column is_round_number
+		dataType: int64
+		formatString: 0
+		lineageTag: 87221673-efe6-47dd-b375-c7dd79c38b33
+		sourceLineageTag: is_round_number
+		summarizeBy: none
+		sourceColumn: is_round_number
+
+		changedProperty = SummarizeBy
+
+		annotation SummarizationSetBy = User
+
+	column is_drain_event
+		dataType: int64
+		formatString: 0
+		lineageTag: 94efd0fa-e28f-4dc4-ba33-8a16dcf45f3a
+		sourceLineageTag: is_drain_event
+		summarizeBy: none
+		sourceColumn: is_drain_event
+
+		changedProperty = SummarizeBy
+
+		annotation SummarizationSetBy = User
+
+	column has_logical_error
+		dataType: int64
+		formatString: 0
+		lineageTag: 8e5f9b4e-1d84-42b8-ab47-058be83556f9
+		sourceLineageTag: has_logical_error
+		summarizeBy: none
+		sourceColumn: has_logical_error
+
+		changedProperty = SummarizeBy
+
+		annotation SummarizationSetBy = User
+
+	column risk_score_out_of_bounds
+		dataType: int64
+		formatString: 0
+		lineageTag: 83eeb52a-45a5-4c6e-bd25-b303bda35831
+		sourceLineageTag: risk_score_out_of_bounds
+		summarizeBy: none
+		sourceColumn: risk_score_out_of_bounds
+
+		changedProperty = SummarizeBy
+
+		annotation SummarizationSetBy = User
+
+	column audit_note
+		dataType: string
+		lineageTag: a985ce95-23d4-4d06-863c-df585c14d120
+		sourceLineageTag: audit_note
+		summarizeBy: none
+		sourceColumn: audit_note
+
+		annotation SummarizationSetBy = Automatic
+
+	partition fact_transactions = entity
+		mode: directLake
+		source
+			entityName: fact_transactions
+			schemaName: gold
+			expressionSource: 'DirectLake - lh_banking_transactions'
+

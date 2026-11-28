@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "re_Banking_Fraud"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "c53722dc-7f83-94a9-4239-e952e35b35e9"
+  }
+}

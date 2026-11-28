@@ -1,0 +1,69 @@
+table dim_transaction_type
+	lineageTag: 02bfb859-dc7b-4400-8579-5a154b8f6112
+	sourceLineageTag: [gold].[dim_transaction_type]
+
+	column txn_type_sk
+		dataType: string
+		isHidden
+		lineageTag: 9ae08c1e-1f29-4ced-98ba-a9444c846bdb
+		sourceLineageTag: txn_type_sk
+		summarizeBy: none
+		sourceColumn: txn_type_sk
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column type
+		dataType: string
+		lineageTag: a663e7c4-3255-43e9-981e-161835078eee
+		sourceLineageTag: type
+		summarizeBy: none
+		sourceColumn: type
+
+		annotation SummarizationSetBy = Automatic
+
+	column type_risk_level
+		dataType: string
+		lineageTag: 331c4fdc-c104-4fb3-866d-2ff3052a8df7
+		sourceLineageTag: type_risk_level
+		summarizeBy: none
+		sourceColumn: type_risk_level
+
+		annotation SummarizationSetBy = Automatic
+
+	column txn_category_risk
+		dataType: string
+		lineageTag: 6da6c7f9-bb7c-407b-bd2d-ddeafdfb0209
+		sourceLineageTag: txn_category_risk
+		summarizeBy: none
+		sourceColumn: txn_category_risk
+
+		annotation SummarizationSetBy = Automatic
+
+	column fund_direction
+		dataType: string
+		lineageTag: 36a5e876-dcea-4c11-811e-31fb55acd6dd
+		sourceLineageTag: fund_direction
+		summarizeBy: none
+		sourceColumn: fund_direction
+
+		annotation SummarizationSetBy = Automatic
+
+	column last_updated
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 0067df65-0962-401d-83a9-589a299266ff
+		sourceLineageTag: last_updated
+		summarizeBy: none
+		sourceColumn: last_updated
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_transaction_type = entity
+		mode: directLake
+		source
+			entityName: dim_transaction_type
+			schemaName: gold
+			expressionSource: 'DirectLake - lh_banking_transactions'
+

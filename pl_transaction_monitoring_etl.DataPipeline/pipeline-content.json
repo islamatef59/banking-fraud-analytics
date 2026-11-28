@@ -86,12 +86,12 @@
             {
               "type": "TridentNotebook",
               "typeProperties": {
-                "notebookId": "c171bcd6-8b47-be84-4c1f-fe11b6a27fa9",
+                "notebookId": "89cbd47e-9232-b232-42cd-a0a24f873c88",
                 "workspaceId": "00000000-0000-0000-0000-000000000000",
                 "parameters": {
                   "job_run_id": {
                     "value": {
-                      "value": "@pipeline().Pipeline",
+                      "value": "@pipeline().RunId",
                       "type": "Expression"
                     },
                     "type": "string"
@@ -160,7 +160,7 @@
       {
         "type": "TridentNotebook",
         "typeProperties": {
-          "notebookId": "44150813-57d5-88f9-4d12-28544e9f1fd8",
+          "notebookId": "6131be4f-493e-a98c-49cc-6f6c4703a585",
           "workspaceId": "00000000-0000-0000-0000-000000000000"
         },
         "policy": {
@@ -173,7 +173,7 @@
         "name": "NB_SIL_01_Transformation_Security_and_Masking",
         "dependsOn": [
           {
-            "activity": "ForEach_Loop_Transactions",
+            "activity": "NB_BRONZE_Maintenance",
             "dependencyConditions": [
               "Succeeded"
             ]
@@ -183,7 +183,7 @@
       {
         "type": "TridentNotebook",
         "typeProperties": {
-          "notebookId": "847ccaa7-6e0c-8b53-49e7-9ad8c2d7f288",
+          "notebookId": "1cf1cdf8-05c2-920e-49c8-b65ec3d4ccd6",
           "workspaceId": "00000000-0000-0000-0000-000000000000"
         },
         "policy": {
@@ -206,8 +206,18 @@
       {
         "type": "TridentNotebook",
         "typeProperties": {
-          "notebookId": "0981a60b-d34a-984c-4b0d-dc9e9f924480",
-          "workspaceId": "00000000-0000-0000-0000-000000000000"
+          "notebookId": "453e2e70-d35e-bef5-4fd4-6d66b34ce37d",
+          "workspaceId": "00000000-0000-0000-0000-000000000000",
+          "parameters": {
+            "FORCE_FULL_REFRESH": {
+              "value": false,
+              "type": "bool"
+            },
+            "job_run_id": {
+              "value": "",
+              "type": "string"
+            }
+          }
         },
         "policy": {
           "timeout": "0.12:00:00",
@@ -229,8 +239,14 @@
       {
         "type": "TridentNotebook",
         "typeProperties": {
-          "notebookId": "bc15708b-1d71-9212-43f6-6fe4ab17f9b3",
-          "workspaceId": "00000000-0000-0000-0000-000000000000"
+          "notebookId": "0e997715-e75a-bdd5-462a-8747d55c541d",
+          "workspaceId": "00000000-0000-0000-0000-000000000000",
+          "parameters": {
+            "job_run_id": {
+              "value": "",
+              "type": "string"
+            }
+          }
         },
         "policy": {
           "timeout": "0.12:00:00",
@@ -339,6 +355,59 @@
             ]
           }
         ]
+      },
+      {
+        "type": "TridentNotebook",
+        "typeProperties": {
+          "notebookId": "70d1d2fd-245f-9bd2-410b-117115035dbb",
+          "workspaceId": "00000000-0000-0000-0000-000000000000"
+        },
+        "policy": {
+          "timeout": "0.12:00:00",
+          "retry": 0,
+          "retryIntervalInSeconds": 30,
+          "secureInput": false,
+          "secureOutput": false
+        },
+        "name": "NB_BRONZE_Maintenance",
+        "dependsOn": [
+          {
+            "activity": "ForEach_Loop_Transactions",
+            "dependencyConditions": [
+              "Succeeded"
+            ]
+          }
+        ]
+      },
+      {
+        "type": "PBISemanticModelRefresh",
+        "typeProperties": {
+          "method": "POST",
+          "groupId": "00000000-0000-0000-0000-000000000000",
+          "datasetId": "b04b4196-6620-ab12-4511-1a700d64bf9d",
+          "commitMode": "Transactional",
+          "waitOnCompletion": true,
+          "operationType": "SemanticModelRefresh"
+        },
+        "externalReferences": {
+          "connection": "a8bd3152-437e-4184-858b-81cc3f6040d9"
+        },
+        "policy": {
+          "timeout": "0.12:00:00",
+          "retry": 0,
+          "retryIntervalInSeconds": 30,
+          "secureInput": false,
+          "secureOutput": false
+        },
+        "name": "Se_banking_fraud",
+        "dependsOn": [
+          {
+            "activity": "NB_GOLD_01_Star_Schema_Transformation",
+            "dependencyConditions": [
+              "Succeeded"
+            ]
+          }
+        ]
       }
     ],
     "parameters": {
@@ -346,6 +415,9 @@
         "type": "string"
       },
       "file_name": {
+        "type": "string"
+      },
+      "FORCE_FULL_REFRESH": {
         "type": "string"
       }
     }

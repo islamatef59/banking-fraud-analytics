@@ -1,0 +1,84 @@
+table dim_date
+	lineageTag: 02caf903-3610-43f2-82a1-27302dc77263
+	sourceLineageTag: [gold].[dim_date]
+
+	column step_sk
+		dataType: string
+		isHidden
+		lineageTag: 835dda44-f8a7-4720-981e-1c3f0e581ecf
+		sourceLineageTag: step_sk
+		summarizeBy: none
+		sourceColumn: step_sk
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column step
+		dataType: int64
+		formatString: 0
+		lineageTag: edb0541c-42ad-4dfa-9f5a-1f33f6aee04b
+		sourceLineageTag: step
+		summarizeBy: none
+		sourceColumn: step
+
+		annotation SummarizationSetBy = Automatic
+
+	column calendar_date
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: c2851130-0f11-47c8-bf91-74826b1ccd9f
+		sourceLineageTag: calendar_date
+		summarizeBy: none
+		sourceColumn: calendar_date
+
+		annotation SummarizationSetBy = Automatic
+
+	column day_name
+		dataType: string
+		lineageTag: 91299d16-c622-4e83-8e3f-2bbc2de0a5e9
+		sourceLineageTag: day_name
+		summarizeBy: none
+		sourceColumn: day_name
+		sortByColumn: day_of_week
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	column day_of_week
+		dataType: int64
+		formatString: 0
+		lineageTag: 8d458854-b108-408c-bf4a-ce11e7da117d
+		sourceLineageTag: day_of_week
+		summarizeBy: none
+		sourceColumn: day_of_week
+
+		annotation SummarizationSetBy = Automatic
+
+	column hour_of_day
+		dataType: int64
+		formatString: 0
+		lineageTag: e8d9d070-428e-4ade-9bd8-0f0d62d6f9b9
+		sourceLineageTag: hour_of_day
+		summarizeBy: none
+		sourceColumn: hour_of_day
+
+		annotation SummarizationSetBy = Automatic
+
+	column temporal_risk_bucket
+		dataType: string
+		lineageTag: 51889f44-dfb6-47c6-9d74-cd176f9c13e2
+		sourceLineageTag: temporal_risk_bucket
+		summarizeBy: none
+		sourceColumn: temporal_risk_bucket
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_date = entity
+		mode: directLake
+		source
+			entityName: dim_date
+			schemaName: gold
+			expressionSource: 'DirectLake - lh_banking_transactions'
+

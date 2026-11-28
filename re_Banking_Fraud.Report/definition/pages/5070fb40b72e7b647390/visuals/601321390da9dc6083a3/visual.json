@@ -1,0 +1,38 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
+  "name": "601321390da9dc6083a3",
+  "position": {
+    "x": 890,
+    "y": 222,
+    "z": 14000,
+    "height": 49.553852092869356,
+    "width": 72.424860751116753,
+    "tabOrder": 14000
+  },
+  "visual": {
+    "visualType": "textbox",
+    "objects": {
+      "general": [
+        {
+          "properties": {
+            "paragraphs": [
+              {
+                "textRuns": [
+                  {
+                    "value": "⚠️",
+                    "textStyle": {
+                      "fontFamily": "anthropic-sans, anthropic-sans-roman-fallback, system-ui, Segoe UI, Roboto, Helvetica, Arial, PingFang SC, PingFang TC, Hiragino Sans, Apple SD Gothic Neo, Kohinoor Devanagari, Kohinoor Bangla, Kohinoor Telugu, Tamil Sangam MN, Kohinoor Gujarati, Malayalam Sangam MN, Nirmala UI, Noto Sans Devanagari UI, Noto Sans Devanagari, Noto Sans Bengali UI, Noto Sans Bengali, Noto Sans Telugu UI, Noto Sans Telugu, Noto Sans Tamil UI, Noto Sans Tamil, Noto Sans Gujarati UI, Noto Sans Gujarati, Noto Sans Kannada UI, Noto Sans Kannada, Noto Sans Malayalam UI, Noto Sans Malayalam, Thonburi, Leelawadee UI, Noto Sans Thai UI, Noto Sans Thai, Kefa, Ebrima, Noto Sans Ethiopic, Abyssinica SIL, sans-serif, ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, PingFang SC, PingFang TC, Hiragino Sans, Apple SD Gothic Neo, sans-serif",
+                      "fontSize": "20pt",
+                      "color": "rgba(0, 0, 0, 0.9)"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

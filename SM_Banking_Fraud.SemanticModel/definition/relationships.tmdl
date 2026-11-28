@@ -1,0 +1,12 @@
+relationship 6c4adf20-4b71-a787-b6e4-e8862472766e
+	fromColumn: fact_transactions.account_sk
+	toColumn: dim_account.account_sk
+
+relationship c7ce0383-758e-ad75-39c2-1f7cfda1db40
+	fromColumn: fact_transactions.txn_type_sk
+	toColumn: dim_transaction_type.txn_type_sk
+
+relationship 54ba1662-59ae-45ea-285f-767cbcef3e9a
+	fromColumn: fact_transactions.step_sk
+	toColumn: dim_date.step_sk
+

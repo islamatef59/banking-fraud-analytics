@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "SM_Banking_Fraud"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "b04b4196-6620-ab12-4511-1a700d64bf9d"
+  }
+}

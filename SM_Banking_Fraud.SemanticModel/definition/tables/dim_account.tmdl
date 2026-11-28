@@ -1,0 +1,89 @@
+table dim_account
+	lineageTag: a068f7c6-e66b-4ff2-baa3-f62fa81b1b62
+	sourceLineageTag: [gold].[dim_account]
+
+	column account_sk
+		dataType: string
+		isHidden
+		lineageTag: 325f249b-f6a7-461b-97fc-864d970b4ffb
+		sourceLineageTag: account_sk
+		summarizeBy: none
+		sourceColumn: account_sk
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column nameOrig_hashed
+		dataType: string
+		lineageTag: 78df5d08-e9fd-4902-a0de-09b1093ea73f
+		sourceLineageTag: nameOrig_hashed
+		summarizeBy: none
+		sourceColumn: nameOrig_hashed
+
+		annotation SummarizationSetBy = Automatic
+
+	column customer_segment
+		dataType: string
+		lineageTag: 4307939e-2424-45bf-8adb-4448b25b48a1
+		sourceLineageTag: customer_segment
+		summarizeBy: none
+		sourceColumn: customer_segment
+
+		annotation SummarizationSetBy = Automatic
+
+	column account_activity
+		dataType: string
+		lineageTag: 72a17516-bb90-4a33-98a6-4f03e3dfc08d
+		sourceLineageTag: account_activity
+		summarizeBy: none
+		sourceColumn: account_activity
+
+		annotation SummarizationSetBy = Automatic
+
+	column account_audit_status
+		dataType: string
+		lineageTag: 2b1606ef-0bdc-4491-a4ab-b481366c6437
+		sourceLineageTag: account_audit_status
+		summarizeBy: none
+		sourceColumn: account_audit_status
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_current
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: be3e0262-9e2f-4174-8b7f-146a255b9479
+		sourceLineageTag: is_current
+		summarizeBy: none
+		sourceColumn: is_current
+
+		annotation SummarizationSetBy = Automatic
+
+	column start_date
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 2f65667d-fc9e-4661-98c8-ad406c33049f
+		sourceLineageTag: start_date
+		summarizeBy: none
+		sourceColumn: start_date
+
+		annotation SummarizationSetBy = Automatic
+
+	column end_date
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: d0a840e8-8340-4a6e-9666-32866e6d16dd
+		sourceLineageTag: end_date
+		summarizeBy: none
+		sourceColumn: end_date
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_account = entity
+		mode: directLake
+		source
+			entityName: dim_account
+			schemaName: gold
+			expressionSource: 'DirectLake - lh_banking_transactions'
+
